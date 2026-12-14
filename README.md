@@ -6,7 +6,7 @@ The Week 2 assignment focuses on developing a responsive company website using H
 
 ## Repository Structure
 
-
+```text
 WeIntern-Week-2/
 │
 ├── screenshots/
@@ -23,35 +23,34 @@ WeIntern-Week-2/
 │   ├── services-mobile.png
 │   └── services-tablet.png
 │
-└── Task-1-Company-Website/
-    ├── index.html
-    ├── about.html
-    ├── services.html
-    ├── contact.html
-    ├── README.md
-    │
-    ├── assets/
-    │   ├── css/
-    │   │   ├── bootstrap.min.css
-    │   │   └── style.css
-    │   │
-    │   └── js/
-    │       ├── bootstrap.bundle.min.js
-    │       ├── components.js
-    │       └── script.js
-    │
-    └── components/
-        ├── navbar.html
-        └── footer.html
-
-
----
+├── Task-1-Company-Website/
+│   ├── index.html
+│   ├── about.html
+│   ├── services.html
+│   ├── contact.html
+│   │
+│   ├── assets/
+│   │   ├── css/
+│   │   │   ├── bootstrap.min.css
+│   │   │   └── style.css
+│   │   │
+│   │   └── js/
+│   │       ├── bootstrap.bundle.min.js
+│   │       ├── components.js
+│   │       └── script.js
+│   │
+│   └── components/
+│       ├── navbar.html
+│       └── footer.html
+│
+└── README.md
+```
 
 ## Task 1 – Company Website
 
 **Project Name: TechNova Solutions**
 
-**Status: In Progress – Final deployment link to be added.**
+**Status: Completed – Deployment link pending.**
 
 TechNova Solutions is a modern and responsive company website designed to present company information, services, and contact details through a clean and user-friendly interface.
 
@@ -97,62 +96,61 @@ TechNova Solutions is a modern and responsive company website designed to presen
 
 ## Screenshots
 
-Screenshots of the TechNova Solutions website are organized into three categories: Desktop, Tablet, and Mobile.
-
+Screenshots of the TechNova Solutions website are organized into Desktop, Tablet, and Mobile views.
 
 ### 1. Desktop View
 
 **Home Page**
 
-![Home Desktop](../screenshots/home-desktop.png)
+![Home Desktop](screenshots/home-desktop.png)
 
 **About Page**
 
-![About Desktop](../screenshots/about-desktop.png)
+![About Desktop](screenshots/about-desktop.png)
 
 **Services Page**
 
-![Services Desktop](../screenshots/services-desktop.png)
+![Services Desktop](screenshots/services-desktop.png)
 
 **Contact Page**
 
-![Contact Desktop](../screenshots/contact-desktop.png)
+![Contact Desktop](screenshots/contact-desktop.png)
 
 ### 2. Tablet View
 
 **Home Page**
 
-![Home Tablet](../screenshots/home-tablet.png)
+![Home Tablet](screenshots/home-tablet.png)
 
 **About Page**
 
-![About Tablet](../screenshots/about-tablet.png)
+![About Tablet](screenshots/about-tablet.png)
 
 **Services Page**
 
-![Services Tablet](../screenshots/services-tablet.png)
+![Services Tablet](screenshots/services-tablet.png)
 
 **Contact Page**
 
-![Contact Tablet](../screenshots/contact-tablet.png)
+![Contact Tablet](screenshots/contact-tablet.png)
 
 ### 3. Mobile View
 
 **Home Page**
 
-![Home Mobile](../screenshots/home-mobile.png)
+![Home Mobile](screenshots/home-mobile.png)
 
 **About Page**
 
-![About Mobile](../screenshots/about-mobile.png)
+![About Mobile](screenshots/about-mobile.png)
 
 **Services Page**
 
-![Services Mobile](../screenshots/services-mobile.png)
+![Services Mobile](screenshots/services-mobile.png)
 
 **Contact Page**
 
-![Contact Mobile](../screenshots/contact-mobile.png)
+![Contact Mobile](screenshots/contact-mobile.png)
 
 ---
 
@@ -166,11 +164,11 @@ Follow these steps to run the project on your computer.
 git clone https://github.com/Taksh1213/week2-assignments.git
 ```
 
-**2.** Open the `WeIntern-Week-2` folder in Visual Studio Code.
+**2.** Open the `week2-assignments` folder in Visual Studio Code.
 
 **3.** Open the `Task-1-Company-Website` folder.
 
-**4.** Use the VS Code **Live Server** extension.
+**4.** Use the VS Code Live Server extension.
 
 **5.** Right-click on `index.html` and select **Open with Live Server**.
 
