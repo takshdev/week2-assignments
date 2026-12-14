@@ -1,0 +1,68 @@
+.icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    display: inline-block;
+    vertical-align: middle;
+    flex: none;
+}
+
+.icon-lg {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* SVG Icon Styling */
+
+.icon {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.icon-lg {
+    width: 48px;
+    height: 48px;
+}
+
+/* Mobile Navigation */
+
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.35s ease,
+                opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+.mobile-menu.open {
+    max-height: 350px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Scroll Reveal */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .reveal {
+        transition: none;
+    }
+}
