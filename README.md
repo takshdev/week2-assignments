@@ -50,7 +50,7 @@ WeIntern-Week-2/
 
 **Project Name: TechNova Solutions**
 
-**Status: Completed – Deployment link pending.**
+**Status: Completed and Deployed.**
 
 TechNova Solutions is a modern and responsive company website designed to present company information, services, and contact details through a clean and user-friendly interface.
 
@@ -168,7 +168,7 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 
 **3.** Open the `Task-1-Company-Website` folder.
 
-**4.** Use the VS Code Live Server extension.
+**4.** Use the VS Code **Live Server** extension.
 
 **5.** Right-click on `index.html` and select **Open with Live Server**.
 
@@ -182,8 +182,9 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 
 ### Task 1 – TechNova Solutions
 
-- **Live Website:** To be added after deployment.
+- **Live Website:** https://technova-innovation.netlify.app/
 - **Project Folder:** `Task-1-Company-Website/`
+- **Hosting Platform:** Netlify
 
 ### GitHub Repository
 
