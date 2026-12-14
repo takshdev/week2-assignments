@@ -88,6 +88,19 @@ TechNova Solutions is a modern and responsive company website designed to presen
 
 **Note:** The contact form currently performs frontend validation. A backend service is required to receive and store submitted messages.
 
+### Design Approach
+
+The website follows a clean, modern, and user-friendly design approach.
+
+- **Color Scheme:** A consistent purple-based color palette is used to create a recognizable brand identity.
+- **Typography:** Clear and readable text styling helps visitors understand the content easily.
+- **Layout:** Bootstrap's grid system and custom CSS are used to organize content into responsive sections.
+- **Responsive Design:** Media queries help the website adapt to desktop, tablet, and mobile screen sizes.
+- **Navigation:** A reusable navigation bar provides consistent navigation across all pages, with a mobile-friendly menu.
+- **Reusable Components:** The navbar and footer are maintained as separate HTML components and loaded using JavaScript Fetch API.
+- **Theme Options:** A light/dark theme toggle gives visitors a choice of viewing appearance.
+- **User Experience:** Consistent spacing, page structure, and clear content sections help make the website easy to navigate.
+
 ### Project Folder
 
 `Task-1-Company-Website/`
