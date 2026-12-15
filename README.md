@@ -273,7 +273,7 @@ The Task 2 screenshots are saved directly in the main `screenshots` folder.
 
 **3. Add Employee Form**
 
-![Add Employee Form](screenshots/03_Add%20Employee_Form.png)
+![Add Employee Form](screenshots/03_Add_Employee_Form.png)
 
 **4. Create Employee**
 
