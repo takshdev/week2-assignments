@@ -268,59 +268,29 @@ The following screenshot paths are used for the Employee Management System. Add 
 
 **1. Employee Dashboard**
 
-![Employee Dashboard](screenshots/task-2/dashboard.png)
+![Employee Dashboard](screenshots/dashboard.png)
 
 **2. Employee List**
 
-![Employee List](screenshots/task-2/employee-list.png)
+![Employee List](screenshots/employee-list.png)
 
 **3. Add Employee**
 
-![Add Employee](screenshots/task-2/add-employee.png)
+![Add Employee](screenshots/add-employee.png)
 
 **4. Edit Employee**
 
-![Edit Employee](screenshots/task-2/edit-employee.png)
+![Edit Employee](screenshots/edit-employee.png)
 
 **5. Employee Details**
 
-![Employee Details](screenshots/task-2/employee-details.png)
+![Employee Details](screenshots/employee-details.png)
 
 **6. Delete Employee**
 
-![Delete Employee](screenshots/task-2/delete-employee.png)
+![Delete Employee](screenshots/delete-employee.png)
 
-**7. Departments**
 
-![Departments](screenshots/task-2/departments.png)
-
-**8. Reports**
-
-![Reports](screenshots/task-2/reports.png)
-
-**9. Postman API Testing**
-
-**GET Request**
-
-![Postman GET](screenshots/task-2/postman-get.png)
-
-**POST Request**
-
-![Postman POST](screenshots/task-2/postman-post.png)
-
-**PUT Request**
-
-![Postman PUT](screenshots/task-2/postman-put.png)
-
-**DELETE Request**
-
-![Postman DELETE](screenshots/task-2/postman-delete.png)
-
-**10. MongoDB Database**
-
-![MongoDB Database](screenshots/task-2/mongodb-database.png)
-
----
 
 ## How to Run Locally
 
