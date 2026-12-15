@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:5000/api/employees
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Taksh Sharma\",\r
+
+    \  \"email\": \"taksh2@example.com\",\r
+
+    \  \"department\": \"Engineering\",\r
+
+    \  \"role\": \"Frontend Developer\",\r
+
+    \  \"salary\": 45000,\r
+
+    \  \"joinDate\": \"2026-12-15\",\r
+
+    \  \"status\": \"Active\"\r
+
+    }"
+order: 1000

@@ -6,7 +6,7 @@ The Week 2 assignment focuses on developing a responsive company website using H
 
 ## Repository Structure
 
-
+text
 WeIntern-Week-2/
 │
 ├── screenshots/
@@ -21,37 +21,79 @@ WeIntern-Week-2/
 │   ├── home-tablet.png
 │   ├── services-desktop.png
 │   ├── services-mobile.png
-│   └── services-tablet.png
+│   ├── services-tablet.png
+│   │
+│   └── task-2/
+│       ├── dashboard.png
+│       ├── employee-list.png
+│       ├── add-employee.png
+│       ├── edit-employee.png
+│       ├── employee-details.png
+│       ├── delete-employee.png
+│       ├── departments.png
+│       ├── reports.png
+│       ├── postman-get.png
+│       ├── postman-post.png
+│       ├── postman-put.png
+│       ├── postman-delete.png
+│       └── mongodb-database.png
 │
-└── Task-1-Company-Website/
-    ├── index.html
-    ├── about.html
-    ├── services.html
-    ├── contact.html
-    ├── README.md
-    │
-    ├── assets/
-    │   ├── css/
-    │   │   ├── bootstrap.min.css
-    │   │   └── style.css
-    │   │
-    │   └── js/
-    │       ├── bootstrap.bundle.min.js
-    │       ├── components.js
-    │       └── script.js
-    │
-    └── components/
-        ├── navbar.html
-        └── footer.html
+├── Task-1-Company-Website/
+│   ├── index.html
+│   ├── about.html
+│   ├── services.html
+│   ├── contact.html
+│   ├── README.md
+│   │
+│   ├── assets/
+│   │   ├── css/
+│   │   │   ├── bootstrap.min.css
+│   │   │   └── style.css
+│   │   │
+│   │   └── js/
+│   │       ├── bootstrap.bundle.min.js
+│   │       ├── components.js
+│   │       └── script.js
+│   │
+│   └── components/
+│       ├── navbar.html
+│       └── footer.html
+│
+├── Task-2-Employee-Management/
+│   ├── frontend/
+│   │   ├── src/
+│   │   ├── public/
+│   │   └── package.json
+│   │
+│   └── backend/
+│       ├── config/
+│       │   └── db.js
+│       ├── controllers/
+│       │   └── employeeController.js
+│       ├── models/
+│       │   └── Employee.js
+│       ├── routes/
+│       │   └── employeeRoutes.js
+│       ├── .env
+│       ├── .gitignore
+│       ├── package.json
+│       └── server.js
+│
+└── postman/
+    └── collections/
+        └── Employify_Employee_Management_API/
+            ├── Create Employee.request.yaml
+            ├── Get All Employees.request.yaml
+            ├── Get Employee By Id.request.yaml
+            ├── Update Employee.request.yaml
+            └── Delete Employee.request.yaml
 
-
----
 
 ## Task 1 – Company Website
 
 **Project Name: TechNova Solutions**
 
-**Status: In Progress – Final deployment link to be added.**
+**Status: Completed and Deployed**
 
 TechNova Solutions is a modern and responsive company website designed to present company information, services, and contact details through a clean and user-friendly interface.
 
@@ -93,72 +135,151 @@ TechNova Solutions is a modern and responsive company website designed to presen
 
 `Task-1-Company-Website/`
 
----
-
 ## Screenshots
 
 Screenshots of the TechNova Solutions website are organized into three categories: Desktop, Tablet, and Mobile.
-
 
 ### 1. Desktop View
 
 **Home Page**
 
-![Home Desktop](../screenshots/home-desktop.png)
+![Home Desktop](screenshots/home-desktop.png)
 
 **About Page**
 
-![About Desktop](../screenshots/about-desktop.png)
+![About Desktop](screenshots/about-desktop.png)
 
 **Services Page**
 
-![Services Desktop](../screenshots/services-desktop.png)
+![Services Desktop](screenshots/services-desktop.png)
 
 **Contact Page**
 
-![Contact Desktop](../screenshots/contact-desktop.png)
+![Contact Desktop](screenshots/contact-desktop.png)
 
 ### 2. Tablet View
 
 **Home Page**
 
-![Home Tablet](../screenshots/home-tablet.png)
+![Home Tablet](screenshots/home-tablet.png)
 
 **About Page**
 
-![About Tablet](../screenshots/about-tablet.png)
+![About Tablet](screenshots/about-tablet.png)
 
 **Services Page**
 
-![Services Tablet](../screenshots/services-tablet.png)
+![Services Tablet](screenshots/services-tablet.png)
 
 **Contact Page**
 
-![Contact Tablet](../screenshots/contact-tablet.png)
+![Contact Tablet](screenshots/contact-tablet.png)
 
 ### 3. Mobile View
 
 **Home Page**
 
-![Home Mobile](../screenshots/home-mobile.png)
+![Home Mobile](screenshots/home-mobile.png)
 
 **About Page**
 
-![About Mobile](../screenshots/about-mobile.png)
+![About Mobile](screenshots/about-mobile.png)
 
 **Services Page**
 
-![Services Mobile](../screenshots/services-mobile.png)
+![Services Mobile](screenshots/services-mobile.png)
 
 **Contact Page**
 
-![Contact Mobile](../screenshots/contact-mobile.png)
+![Contact Mobile](screenshots/contact-mobile.png)
 
 ---
+
+## Task 2 – Employee Management System
+
+**Project Name: Employify – Employee Management System**
+
+**Status: Developed**
+
+Employify is a full-stack Employee Management System designed to manage employee information efficiently. It allows users to add, view, update, and delete employee records through a responsive interface.
+
+### Technologies Used
+
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript
+- Axios
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Postman
+
+### Features
+
+- Employee dashboard.
+- View all employee records.
+- Add new employees.
+- Update employee details.
+- Delete employee records.
+- View individual employee details.
+- Department management interface.
+- Reports interface.
+- REST API integration.
+- MongoDB database integration.
+- API testing using Postman.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/employees` | Get all employees |
+| GET | `/api/employees/:id` | Get employee by ID |
+| POST | `/api/employees` | Create a new employee |
+| PUT | `/api/employees/:id` | Update employee details |
+| DELETE | `/api/employees/:id` | Delete an employee |
+
+### Project Folder
+
+`Task-2-Employee-Management/`
+
+### Task 2 Screenshots
+
+**1. Employee Dashboard**
+
+![Employee Dashboard](screenshots/task-2/dashboard.png)
+
+**2. Employee List**
+
+![Employee List](screenshots/task-2/employee-list.png)
+
+**3. Add Employee**
+
+![Add Employee](screenshots/task-2/add-employee.png)
+
+**4. Edit Employee**
+
+![Edit Employee](screenshots/task-2/edit-employee.png)
+
+**5. Employee Details**
+
+![Employee Details](screenshots/task-2/employee-details.png)
+
+**6. Delete Employee**
+
+![Delete Employee](screenshots/task-2/delete-employee.png)
+
+
+
+
+
 
 ## How to Run Locally
 
 Follow these steps to run the project on your computer.
+
+### Task 1 – Company Website
 
 **1. Clone the repository**
 
@@ -178,21 +299,69 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 
 **Important:** Run the project through Live Server because the shared navbar and footer are loaded using JavaScript `fetch()`. Opening HTML files directly through `file://` may prevent these components from loading.
 
----
+### Task 2 – Employee Management System
+
+**1.** Open the `Task-2-Employee-Management` folder in Visual Studio Code.
+
+**2.** Open a terminal in the backend folder and install dependencies.
+
+```bash
+cd backend
+npm install
+```
+
+**3.** Configure your backend `.env` file with your MongoDB connection string and port.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+```
+
+**4.** Start the backend server.
+
+```bash
+npm run dev
+```
+
+**5.** Open another terminal in the frontend folder.
+
+```bash
+cd frontend
+npm install
+```
+
+**6.** Start the frontend application.
+
+```bash
+npm run dev
+```
+
+**7.** Open the local URL displayed in the terminal to access the application.
+
+**Important:** Keep your `.env` file and MongoDB credentials private. Do not upload sensitive credentials to GitHub.
 
 ## Deployment
 
 ### Task 1 – TechNova Solutions
 
-- **Live Website:** To be added after deployment.
+- **Live Website:** https://technova-innovation.netlify.app/
+- **Hosting Platform:** Netlify
 - **Project Folder:** `Task-1-Company-Website/`
+- **Deployment Status:** Successfully deployed.
+
+### Task 2 – Employify Employee Management System
+
+- **Project Name:** Employify Employee Management System
+- **Project Folder:** `Task-2-Employee-Management/`
+- **Frontend:** React + Vite + Tailwind CSS
+- **Backend:** Node.js + Express.js
+- **Database:** MongoDB Atlas
+- **API Testing:** Postman
 
 ### GitHub Repository
 
 - **Repository:** https://github.com/Taksh1213/week2-assignments
 - **GitHub Profile:** https://github.com/Taksh1213
-
----
 
 ## Author
 
@@ -201,16 +370,12 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 - **GitHub:** https://github.com/Taksh1213
 - **MERN Stack Portfolio:** https://taksh-dev.vercel.app
 
----
-
 ## Internship Information
 
 - **Organization:** WeIntern Pvt. Ltd.
 - **Program:** Full Stack Web Developer Internship
-- **Assignment:** Week 2 – Task 1: Company Website
+- **Assignment:** Week 2 – Task 1: Company Website and Task 2: Employee Management System
 - **Internship Start Date:** 1 December 2026
-
----
 
 This repository documents my practical learning, frontend development skills, and project work during Week 2 of the WeIntern internship.
 

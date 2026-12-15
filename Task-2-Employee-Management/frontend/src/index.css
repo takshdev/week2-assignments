@@ -1,0 +1,488 @@
+
+@import "tailwindcss";
+
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Apply box sizing to all elements */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth theme transition */
+body,
+header,
+main,
+aside,
+section,
+div,
+button,
+input,
+select,
+table,
+td,
+th {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Body */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+/* Form Inputs */
+.form-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  color: #1e293b;
+}
+
+.form-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
+}
+
+/* Dark Mode Body */
+.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Main Backgrounds */
+.dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+/* Sidebar */
+.dark .bg-slate-950 {
+  background-color: #020617 !important;
+}
+
+.dark .bg-slate-900 {
+  background-color: #0f172a !important;
+}
+
+/* Text Colors */
+.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Borders */
+.dark .border-slate-200,
+.dark .border-slate-100 {
+  border-color: #334155 !important;
+}
+
+/* Table */
+.dark thead {
+  background-color: #172033;
+}
+
+.dark tbody tr:hover {
+  background-color: #334155 !important;
+}
+
+/* Inputs */
+.dark input,
+.dark select {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.dark input::placeholder {
+  color: #94a3b8;
+}
+
+/* Form Inputs in Dark Mode */
+.dark .form-input {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.dark .form-input:focus {
+  border-color: #818cf8;
+}
+
+/* Modal Overlay */
+.dark .bg-slate-950\/50 {
+  background-color: rgb(0 0 0 / 75%) !important;
+}
+
+@import "tailwindcss";
+
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+
+/* Smooth Theme Transition */
+body,
+header,
+main,
+aside,
+section,
+div,
+button,
+input,
+select,
+table,
+td,
+th {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Form Inputs */
+.form-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  color: #1e293b;
+  transition: all 0.25s ease;
+}
+
+.form-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
+}
+
+/* ==================================
+   CARD ANIMATIONS
+================================== */
+
+/* Card entrance animation */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animation to common card elements */
+main .rounded-xl,
+main .rounded-2xl,
+main article {
+  animation: cardEnter 0.55s ease both;
+}
+
+/* Card hover effect */
+main .rounded-xl:hover,
+main .rounded-2xl:hover,
+main article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 10%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Dashboard statistic cards */
+main .rounded-xl,
+main .rounded-2xl {
+  will-change: transform;
+}
+
+/* Table row hover animation */
+tbody tr {
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+tbody tr:hover {
+  transform: scale(1.002);
+}
+
+/* Button hover animation */
+button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Modal entrance animation */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-content {
+  animation: modalEnter 0.25s ease-out;
+}
+
+/* ==================================
+   DARK MODE
+================================== */
+
+.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Main Backgrounds */
+.dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+/* Sidebar */
+.dark .bg-slate-950 {
+  background-color: #020617 !important;
+}
+
+.dark .bg-slate-900 {
+  background-color: #0f172a !important;
+}
+
+/* Text Colors */
+.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Borders */
+.dark .border-slate-200,
+.dark .border-slate-100 {
+  border-color: #334155 !important;
+}
+
+/* Tables */
+.dark thead {
+  background-color: #172033;
+}
+
+.dark tbody tr:hover {
+  background-color: #334155 !important;
+}
+
+/* Inputs */
+.dark input,
+.dark select {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.dark input::placeholder {
+  color: #94a3b8;
+}
+
+.dark .form-input {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.dark .form-input:focus {
+  border-color: #818cf8;
+}
+
+/* Modal Overlay */
+.dark .bg-slate-950\/50 {
+  background-color: rgb(0 0 0 / 75%) !important;
+}
+
+/* Dark Mode Card Hover */
+.dark main .rounded-xl:hover,
+.dark main .rounded-2xl:hover,
+.dark main article:hover {
+  box-shadow: 0 12px 28px rgb(0 0 0 / 30%);
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  main .rounded-xl:hover,
+  main .rounded-2xl:hover,
+  main article:hover {
+    transform: none;
+  }
+}
+
+/* Dashboard Statistics Card Animation */
+
+@keyframes dashboardCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+main .grid > div:has(> div:first-child) {
+  animation: dashboardCardEnter 0.7s ease both;
+}
+
+/* Individual card hover effect */
+main .grid > div:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 35px rgba(79, 70, 229, 0.15);
+}
+
+/* Staggered entrance animation */
+main .grid > div:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+main .grid > div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+main .grid > div:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+main .grid > div:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Smooth hover transition */
+main .grid > div {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+/* Dark mode shadow */
+.dark main .grid > div:hover {
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+}
+/* Mobile responsive improvements */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Smooth sidebar animation */
+aside {
+  will-change: transform;
+}
+
+/* Responsive employee table */
+@media (max-width: 640px) {
+  table {
+    font-size: 13px;
+  }
+
+  .form-input {
+    font-size: 14px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  aside {
+    transition: none !important;
+  }
+}

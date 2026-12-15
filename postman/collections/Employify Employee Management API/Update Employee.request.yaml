@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:5000/api/employees/6b21688d3b297a5417ecd14a
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Taksh Sharma\",\r
+
+    \  \"department\": \"Development\",\r
+
+    \  \"role\": \"MERN Stack Developer\",\r
+
+    \  \"salary\": 50000,\r
+
+    \  \"joinDate\": \"2026-12-15\",\r
+
+    \  \"status\": \"Active\"\r
+
+    }"
+order: 4000

@@ -1,0 +1,16 @@
+# Use this workspace to collaborate
+workspace:
+  id: 04a84021-97aa-4c95-8da5-b921fa15b9bb
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Employify Employee Management API: 60869362-5cd8539a-2e56-49d5-8a56-2348ec0414f2
+  globals:
+    ../postman/globals/workspace.globals.yaml: 4083f164-1669-4bd9-847f-2274c7a2b77f
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

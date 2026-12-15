@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5000/api/employees/6b21688d3b297a5417ecd14a
+method: GET
+order: 3000

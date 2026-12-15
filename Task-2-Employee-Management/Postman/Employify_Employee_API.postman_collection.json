@@ -1,0 +1,70 @@
+
+{
+  "info": {
+    "name": "Employify Employee Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Taksh Sharma\",\n  \"email\": \"taksh2@example.com\",\n  \"department\": \"Engineering\",\n  \"role\": \"Frontend Developer\",\n  \"salary\": 45000,\n  \"joinDate\": \"2026-12-15\",\n  \"status\": \"Active\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/employees",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "employees"]
+        }
+      }
+    },
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/employees"
+      }
+    },
+    {
+      "name": "Get Employee By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/employees/6b21688d3b297a5417ecd14a"
+      }
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Taksh Sharma\",\n  \"email\": \"taksh2@example.com\",\n  \"department\": \"Engineering\",\n  \"role\": \"Full Stack Developer\",\n  \"salary\": 50000,\n  \"joinDate\": \"2026-12-15\",\n  \"status\": \"Active\"\n}"
+        },
+        "url": "http://localhost:5000/api/employees/6b21688d3b297a5417ecd14a"
+      }
+    },
+    {
+      "name": "Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:5000/api/employees/6b21688d3b297a5417ecd14a"
+      }
+    }
+  ]
+}
