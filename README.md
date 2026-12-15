@@ -23,20 +23,15 @@ WeIntern-Week-2/
 │   ├── services-mobile.png
 │   ├── services-tablet.png
 │   │
-│   └── task-2/
-│       ├── dashboard.png
-│       ├── employee-list.png
-│       ├── add-employee.png
-│       ├── edit-employee.png
-│       ├── employee-details.png
-│       ├── delete-employee.png
-│       ├── departments.png
-│       ├── reports.png
-│       ├── postman-get.png
-│       ├── postman-post.png
-│       ├── postman-put.png
-│       ├── postman-delete.png
-│       └── mongodb-database.png
+│   ├── 01_Dashboard.png
+│   ├── 02_Employee List.png
+│   ├── 03_Add Employee Form.png
+│   ├── 04_Create Employee.png
+│   ├── 05_Search Employee.png
+│   ├── 06_Edit Employee.png
+│   ├── 07_Updated Employee.png
+│   ├── 08_Delete Confirmation.png
+│   └── 09_Delete Employee.png
 │
 ├── Task-1-Company-Website/
 │   ├── index.html
@@ -264,33 +259,45 @@ Employify is a full-stack Employee Management System designed to manage employee
 
 ### Task 2 Screenshots
 
-The following screenshot paths are used for the Employee Management System. Add your actual screenshots to the `screenshots/task-2/` folder using these filenames.
+The Task 2 screenshots are saved directly in the main `screenshots` folder.
 
-**1. Employee Dashboard**
+**Local Screenshots Folder:** `E:\\WeIntern-Week-2\\screenshots`
 
-![Employee Dashboard](screenshots/dashboard.png)
+**1. Dashboard**
+
+![Dashboard](screenshots/01_Dashboard.png)
 
 **2. Employee List**
 
-![Employee List](screenshots/employee-list.png)
+![Employee List](screenshots/02_Employee%20List.png)
 
-**3. Add Employee**
+**3. Add Employee Form**
 
-![Add Employee](screenshots/add-employee.png)
+![Add Employee Form](screenshots/03_Add%20Employee%20Form.png)
 
-**4. Edit Employee**
+**4. Create Employee**
 
-![Edit Employee](screenshots/edit-employee.png)
+![Create Employee](screenshots/04_Create%20Employee.png)
 
-**5. Employee Details**
+**5. Search Employee**
 
-![Employee Details](screenshots/employee-details.png)
+![Search Employee](screenshots/05_Search%20Employee.png)
 
-**6. Delete Employee**
+**6. Edit Employee**
 
-![Delete Employee](screenshots/delete-employee.png)
+![Edit Employee](screenshots/06_Edit%20Employee.png)
 
+**7. Updated Employee**
 
+![Updated Employee](screenshots/07_Updated%20Employee.png)
+
+**8. Delete Confirmation**
+
+![Delete Confirmation](screenshots/08_Delete%20Confirmation.png)
+
+**9. Delete Employee**
+
+![Delete Employee](screenshots/09_Delete%20Employee.png)
 
 ## How to Run Locally
 
