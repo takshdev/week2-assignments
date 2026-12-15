@@ -269,35 +269,35 @@ The Task 2 screenshots are saved directly in the main `screenshots` folder.
 
 **2. Employee List**
 
-![Employee List](screenshots/02_Employee%20List.png)
+![Employee List](screenshots/02_Employee_List.png)
 
 **3. Add Employee Form**
 
-![Add Employee Form](screenshots/03_Add%20Employee%20Form.png)
+![Add Employee Form](screenshots/03_Add%20Employee_Form.png)
 
 **4. Create Employee**
 
-![Create Employee](screenshots/04_Create%20Employee.png)
+![Create Employee](screenshots/04_Create_Employee.png)
 
 **5. Search Employee**
 
-![Search Employee](screenshots/05_Search%20Employee.png)
+![Search Employee](screenshots/05_Search_Employee.png)
 
 **6. Edit Employee**
 
-![Edit Employee](screenshots/06_Edit%20Employee.png)
+![Edit Employee](screenshots/06_Edit_Employee.png)
 
 **7. Updated Employee**
 
-![Updated Employee](screenshots/07_Updated%20Employee.png)
+![Updated Employee](screenshots/07_Updated_Employee.png)
 
 **8. Delete Confirmation**
 
-![Delete Confirmation](screenshots/08_Delete%20Confirmation.png)
+![Delete Confirmation](screenshots/08_Delete_Confirmation.png)
 
 **9. Delete Employee**
 
-![Delete Employee](screenshots/09_Delete%20Employee.png)
+![Delete Employee](screenshots/09_Delete_Employee.png)
 
 ## How to Run Locally
 
