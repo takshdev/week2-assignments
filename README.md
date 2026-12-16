@@ -473,12 +473,4 @@ The Task 3 screenshots are stored in the repository's root `screenshots/` folder
 
 ![Task 3 Logout](screenshots/task3-logout.png)
 
-**Local screenshots folder:** `E:\WeIntern-Week-2\screenshots`
 
-**Repository screenshot paths:**
-- `screenshots/task3-registration.png`
-- `screenshots/task3-login.png`
-- `screenshots/task3-dashboard.png`
-- `screenshots/task3-logout.png`
-
-> Note: Add the four PNG files to the repository's root `screenshots/` folder so the images display correctly on GitHub.
