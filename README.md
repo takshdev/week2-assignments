@@ -411,3 +411,74 @@ npm run dev
 This repository documents my practical learning, frontend and backend development skills, and project work during Week 2 of the WeIntern internship.
 
 **Learn. Build. Experience. Grow.**
+
+
+---
+
+## Task 3 – Authentication System
+
+**Project Name: Employify – Authentication System**
+
+**Status: Implemented**
+
+Task 3 adds user authentication to the Employify Employee Management System. Users can create an account, log in, access the protected dashboard, and log out.
+
+### Technologies Used
+
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- JWT (JSON Web Token)
+- bcrypt.js
+- Axios
+
+### Features
+
+- User registration with email and username.
+- User login and credential verification.
+- Password hashing using bcrypt.
+- JWT token generation and verification.
+- Protected employee API routes.
+- Session storage for the authentication token.
+- Logout functionality.
+
+### Authentication API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Log in an existing user |
+| GET | `/api/auth/profile` | Get the authenticated user's profile |
+
+Employee endpoints are protected and require a valid Bearer token.
+
+### Task 3 Screenshots
+
+The Task 3 screenshots are stored in the repository's root `screenshots/` folder.
+
+**1. Registration Page**
+
+![Task 3 Registration](screenshots/task3-registration.png)
+
+**2. Login Page**
+
+![Task 3 Login](screenshots/task3-login.png)
+
+**3. Authenticated Dashboard**
+
+![Task 3 Dashboard](screenshots/task3-dashboard.png)
+
+**4. Logout**
+
+![Task 3 Logout](screenshots/task3-logout.png)
+
+**Local screenshots folder:** `E:\WeIntern-Week-2\screenshots`
+
+**Repository screenshot paths:**
+- `screenshots/task3-registration.png`
+- `screenshots/task3-login.png`
+- `screenshots/task3-dashboard.png`
+- `screenshots/task3-logout.png`
+
+> Note: Add the four PNG files to the repository's root `screenshots/` folder so the images display correctly on GitHub.
