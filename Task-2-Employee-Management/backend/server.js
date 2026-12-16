@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
 import employeeRoutes from "./routes/employeeRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 
@@ -21,9 +22,12 @@ connectDB();
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Employee Management API is running",
+    message: "Employify Employee Management API is running",
   });
 });
+
+// Authentication API routes
+app.use("/api/auth", authRoutes);
 
 // Employee API routes
 app.use("/api/employees", employeeRoutes);

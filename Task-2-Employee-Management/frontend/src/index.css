@@ -4,12 +4,45 @@
 /* Enable class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Apply box sizing to all elements */
+/* ==================================
+   GLOBAL RESET & BASE STYLES
+================================== */
+
 * {
   box-sizing: border-box;
 }
 
-/* Smooth theme transition */
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: Inter, Arial, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Smooth theme transitions */
 body,
 header,
 main,
@@ -28,161 +61,10 @@ th {
     color 0.2s ease;
 }
 
-/* Body */
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f8fafc;
-}
+/* ==================================
+   FORM INPUTS
+================================== */
 
-/* Buttons */
-button {
-  cursor: pointer;
-}
-
-/* Form Inputs */
-.form-input {
-  width: 100%;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 11px 12px;
-  font-size: 14px;
-  outline: none;
-  background: white;
-  color: #1e293b;
-}
-
-.form-input:focus {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
-}
-
-/* Dark Mode Body */
-.dark body {
-  background-color: #0f172a;
-  color: #e2e8f0;
-}
-
-/* Main Backgrounds */
-.dark .bg-slate-50 {
-  background-color: #0f172a !important;
-}
-
-.dark .bg-white {
-  background-color: #1e293b !important;
-}
-
-/* Sidebar */
-.dark .bg-slate-950 {
-  background-color: #020617 !important;
-}
-
-.dark .bg-slate-900 {
-  background-color: #0f172a !important;
-}
-
-/* Text Colors */
-.dark .text-slate-900 {
-  color: #f8fafc !important;
-}
-
-.dark .text-slate-800 {
-  color: #e2e8f0 !important;
-}
-
-.dark .text-slate-700,
-.dark .text-slate-600 {
-  color: #cbd5e1 !important;
-}
-
-.dark .text-slate-500,
-.dark .text-slate-400 {
-  color: #94a3b8 !important;
-}
-
-/* Borders */
-.dark .border-slate-200,
-.dark .border-slate-100 {
-  border-color: #334155 !important;
-}
-
-/* Table */
-.dark thead {
-  background-color: #172033;
-}
-
-.dark tbody tr:hover {
-  background-color: #334155 !important;
-}
-
-/* Inputs */
-.dark input,
-.dark select {
-  background-color: #0f172a;
-  color: #f8fafc;
-  border-color: #475569;
-}
-
-.dark input::placeholder {
-  color: #94a3b8;
-}
-
-/* Form Inputs in Dark Mode */
-.dark .form-input {
-  background-color: #0f172a;
-  color: #f8fafc;
-  border-color: #475569;
-}
-
-.dark .form-input:focus {
-  border-color: #818cf8;
-}
-
-/* Modal Overlay */
-.dark .bg-slate-950\/50 {
-  background-color: rgb(0 0 0 / 75%) !important;
-}
-
-@import "tailwindcss";
-
-/* Enable class-based dark mode */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Global Reset */
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f8fafc;
-}
-
-/* Smooth Theme Transition */
-body,
-header,
-main,
-aside,
-section,
-div,
-button,
-input,
-select,
-table,
-td,
-th {
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* Form Inputs */
 .form-input {
   width: 100%;
   border: 1px solid #e2e8f0;
@@ -201,10 +83,9 @@ button {
 }
 
 /* ==================================
-   CARD ANIMATIONS
+   DASHBOARD CARD ANIMATIONS
 ================================== */
 
-/* Card entrance animation */
 @keyframes cardEnter {
   from {
     opacity: 0;
@@ -217,43 +98,70 @@ button {
   }
 }
 
-/* Apply animation to common card elements */
 main .rounded-xl,
 main .rounded-2xl,
 main article {
   animation: cardEnter 0.55s ease both;
 }
 
-/* Card hover effect */
 main .rounded-xl:hover,
 main .rounded-2xl:hover,
 main article:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 28px rgb(15 23 42 / 10%);
+}
+
+/* Dashboard statistics cards */
+
+@keyframes dashboardCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+main .grid > div:has(> div:first-child) {
+  animation: dashboardCardEnter 0.7s ease both;
+}
+
+main .grid > div {
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-/* Dashboard statistic cards */
-main .rounded-xl,
-main .rounded-2xl {
-  will-change: transform;
+main .grid > div:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 35px rgba(79, 70, 229, 0.15);
 }
 
-/* Table row hover animation */
-tbody tr {
-  transition:
-    background-color 0.25s ease,
-    transform 0.25s ease;
+/* Staggered card animation */
+
+main .grid > div:nth-child(1) {
+  animation-delay: 0.1s;
 }
 
-tbody tr:hover {
-  transform: scale(1.002);
+main .grid > div:nth-child(2) {
+  animation-delay: 0.2s;
 }
 
-/* Button hover animation */
+main .grid > div:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+main .grid > div:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* ==================================
+   BUTTON ANIMATIONS
+================================== */
+
 button {
   transition:
     transform 0.2s ease,
@@ -269,7 +177,24 @@ button:active {
   transform: scale(0.97);
 }
 
-/* Modal entrance animation */
+/* ==================================
+   TABLE ANIMATIONS
+================================== */
+
+tbody tr {
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+tbody tr:hover {
+  transform: scale(1.002);
+}
+
+/* ==================================
+   MODAL ANIMATIONS
+================================== */
+
 @keyframes modalEnter {
   from {
     opacity: 0;
@@ -295,7 +220,8 @@ button:active {
   color: #e2e8f0;
 }
 
-/* Main Backgrounds */
+/* Main backgrounds */
+
 .dark .bg-slate-50 {
   background-color: #0f172a !important;
 }
@@ -305,6 +231,7 @@ button:active {
 }
 
 /* Sidebar */
+
 .dark .bg-slate-950 {
   background-color: #020617 !important;
 }
@@ -313,7 +240,8 @@ button:active {
   background-color: #0f172a !important;
 }
 
-/* Text Colors */
+/* Text colors */
+
 .dark .text-slate-900 {
   color: #f8fafc !important;
 }
@@ -333,12 +261,14 @@ button:active {
 }
 
 /* Borders */
+
 .dark .border-slate-200,
 .dark .border-slate-100 {
   border-color: #334155 !important;
 }
 
 /* Tables */
+
 .dark thead {
   background-color: #172033;
 }
@@ -348,14 +278,17 @@ button:active {
 }
 
 /* Inputs */
+
 .dark input,
-.dark select {
+.dark select,
+.dark textarea {
   background-color: #0f172a;
   color: #f8fafc;
   border-color: #475569;
 }
 
-.dark input::placeholder {
+.dark input::placeholder,
+.dark textarea::placeholder {
   color: #94a3b8;
 }
 
@@ -369,107 +302,363 @@ button:active {
   border-color: #818cf8;
 }
 
-/* Modal Overlay */
+/* Modal overlay */
+
 .dark .bg-slate-950\/50 {
   background-color: rgb(0 0 0 / 75%) !important;
 }
 
-/* Dark Mode Card Hover */
+/* Dark mode card shadows */
+
 .dark main .rounded-xl:hover,
 .dark main .rounded-2xl:hover,
-.dark main article:hover {
-  box-shadow: 0 12px 28px rgb(0 0 0 / 30%);
+.dark main article:hover,
+.dark main .grid > div:hover {
+  box-shadow: 0 18px 35px rgb(0 0 0 / 30%);
 }
 
-/* Accessibility: respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* ==================================
+   EMPLOYIFY AUTHENTICATION PAGES
+================================== */
 
-  main .rounded-xl:hover,
-  main .rounded-2xl:hover,
-  main article:hover {
-    transform: none;
-  }
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 90px;
+  padding: 45px;
+  position: relative;
+  overflow: hidden;
+  background: #080b18;
+  color: #f8fafc;
 }
 
-/* Dashboard Statistics Card Animation */
+.auth-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.25;
+  pointer-events: none;
+}
 
-@keyframes dashboardCardEnter {
+.auth-glow-one {
+  background: #7045ff;
+  top: -180px;
+  left: -100px;
+}
+
+.auth-glow-two {
+  background: #087dce;
+  bottom: -200px;
+  right: 10%;
+}
+
+/* Authentication card */
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(19, 23, 43, 0.88);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 1;
+  animation: authAppear 0.6s ease;
+}
+
+.register-card {
+  max-width: 460px;
+}
+
+/* Authentication animations */
+
+@keyframes authAppear {
   from {
     opacity: 0;
-    transform: translateY(30px) scale(0.96);
+    transform: translateY(20px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-main .grid > div:has(> div:first-child) {
-  animation: dashboardCardEnter 0.7s ease both;
+/* Brand */
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 38px;
 }
 
-/* Individual card hover effect */
-main .grid > div:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 18px 35px rgba(79, 70, 229, 0.15);
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8b5cf6, #5145dc);
+  box-shadow: 0 7px 25px rgba(124, 88, 255, 0.35);
 }
 
-/* Staggered entrance animation */
-main .grid > div:nth-child(1) {
-  animation-delay: 0.1s;
+/* Authentication heading */
+
+.auth-heading {
+  margin-bottom: 28px;
 }
 
-main .grid > div:nth-child(2) {
-  animation-delay: 0.2s;
+.eyebrow {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-main .grid > div:nth-child(3) {
-  animation-delay: 0.3s;
+.auth-heading h1 {
+  margin: 12px 0 9px;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -1px;
 }
 
-main .grid > div:nth-child(4) {
-  animation-delay: 0.4s;
+.auth-heading p {
+  color: #9299b1;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-/* Smooth hover transition */
-main .grid > div {
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
+/* Authentication form */
+
+.auth-card .form-group {
+  margin-bottom: 19px;
+}
+
+.auth-card .form-group label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+  color: #d9dced;
+  font-weight: 600;
+}
+
+.auth-card .form-group input {
+  width: 100%;
+  height: 49px;
+  border: 1px solid #303750;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #101629;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.auth-card .form-group input::placeholder {
+  color: #69728c;
+}
+
+.auth-card .form-group input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.13);
+}
+
+/* Password field */
+
+.password-wrap {
+  position: relative;
+}
+
+.auth-card .password-wrap input {
+  padding-right: 65px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-/* Dark mode shadow */
-.dark main .grid > div:hover {
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+.password-toggle:hover {
+  transform: translateY(-50%);
+  color: white;
 }
-/* Mobile responsive improvements */
 
-html,
-body,
-#root {
-  min-height: 100%;
+/* Authentication submit button */
+
+.auth-card .auth-submit {
   width: 100%;
+  height: 51px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #8055f7, #5c55e9);
+  color: white;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  box-shadow: 0 10px 25px rgba(105, 77, 230, 0.2);
 }
 
-body {
-  overflow-x: hidden;
+.auth-card .auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 30px rgba(105, 77, 230, 0.35);
 }
 
-/* Smooth sidebar animation */
-aside {
-  will-change: transform;
+.auth-card .auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
-/* Responsive employee table */
+/* Authentication errors */
+
+.auth-error {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 9px;
+  background: rgba(127, 29, 29, 0.2);
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+/* Authentication footer */
+
+.auth-footer {
+  text-align: center;
+  color: #9299b1;
+  font-size: 13px;
+  margin-top: 26px;
+}
+
+.auth-footer a {
+  color: #b49aff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  color: white;
+}
+
+.auth-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 20px;
+  margin-top: 27px;
+  text-align: center;
+  color: #68718b;
+  font-size: 11px;
+}
+
+/* Authentication side content */
+
+.auth-side-text {
+  max-width: 390px;
+  position: relative;
+  z-index: 1;
+}
+
+.side-label {
+  color: #a78bfa;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.auth-side-text h2 {
+  margin: 24px 0;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.auth-side-text p {
+  color: #9299b1;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.side-decoration {
+  display: flex;
+  gap: 9px;
+  margin-top: 35px;
+}
+
+.side-decoration span {
+  width: 38px;
+  height: 5px;
+  border-radius: 10px;
+  background: #8055f7;
+}
+
+.side-decoration span:nth-child(2) {
+  opacity: 0.5;
+}
+
+.side-decoration span:nth-child(3) {
+  opacity: 0.2;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 950px) {
+  .auth-page {
+    gap: 30px;
+  }
+
+  .auth-side-text {
+    max-width: 300px;
+  }
+
+  .auth-side-text h2 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 720px) {
+  .auth-page {
+    padding: 22px 15px;
+  }
+
+  .auth-side-text {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-heading h1 {
+    font-size: 26px;
+  }
+}
+
 @media (max-width: 640px) {
   table {
     font-size: 13px;
@@ -480,8 +669,27 @@ aside {
   }
 }
 
-/* Respect reduced motion preferences */
+/* ==================================
+   ACCESSIBILITY
+================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  main .rounded-xl:hover,
+  main .rounded-2xl:hover,
+  main article:hover,
+  main .grid > div:hover {
+    transform: none;
+  }
+
   aside {
     transition: none !important;
   }

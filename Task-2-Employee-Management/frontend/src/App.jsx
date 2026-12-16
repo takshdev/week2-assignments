@@ -1,6 +1,11 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 import API from "./services/api";
+import { useAuth } from "./context/AuthContext.jsx";
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 const money = (value) =>
   new Intl.NumberFormat("en-IN", {
@@ -9,7 +14,9 @@ const money = (value) =>
     maximumFractionDigits: 0,
   }).format(Number(value) || 0);
 
-function App() {
+function Dashboard() {
+  const { user, logout, updateProfile } = useAuth();
+
   const [employees, setEmployees] = useState([]);
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -19,6 +26,12 @@ function App() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [profileEditing, setProfileEditing] = useState(false);
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [profileForm, setProfileForm] = useState({
+    username: "",
+    email: "",
+  });
 
   // Mobile sidebar
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -35,6 +48,13 @@ function App() {
       darkMode ? "dark" : "light"
     );
   }, [darkMode]);
+
+  useEffect(() => {
+    setProfileForm({
+      username: user?.username || user?.name || "",
+      email: user?.email || "",
+    });
+  }, [user]);
 
   const emptyForm = {
     name: "",
@@ -54,6 +74,7 @@ function App() {
     { name: "Employees", icon: "♙" },
     { name: "Departments", icon: "▤" },
     { name: "Reports", icon: "▥" },
+    { name: "Profile", icon: "◉" },
   ];
 
   // Fetch employees from MongoDB
@@ -198,6 +219,29 @@ function App() {
     setMobileMenuOpen(false);
   };
 
+  const handleProfileSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    try {
+      setProfileSaving(true);
+      await updateProfile({
+        username: profileForm.username.trim(),
+        email: profileForm.email.trim(),
+      });
+      setProfileEditing(false);
+      setSuccess("Profile updated successfully!");
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Unable to update profile. Please try again."
+      );
+    } finally {
+      setProfileSaving(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 md:flex">
 
@@ -283,6 +327,29 @@ function App() {
           ))}
         </div>
 
+        <button
+          type="button"
+          onClick={() => {
+            setActiveMenu("Profile");
+            closeMobileMenu();
+          }}
+          className="m-4 mt-auto flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-left transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white">
+            {(user?.username || user?.name || user?.email || "A")
+              .charAt(0)
+              .toUpperCase()}
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+              {user?.username || user?.name || "Administrator"}
+            </p>
+            <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+              View my profile
+            </p>
+          </div>
+        </button>
+
       </aside>
 
       {/* MAIN CONTENT */}
@@ -315,24 +382,52 @@ function App() {
             </div>
           </div>
 
-          {/* DARK / LIGHT MODE BUTTON */}
-          <button
-            onClick={() => setDarkMode((previous) => !previous)}
-            className="flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 sm:px-4"
-            aria-label="Toggle dark and light mode"
-          >
-            {darkMode ? (
-              <>
-                <span>☀️</span>
-                <span className="hidden sm:inline">Light Mode</span>
-              </>
-            ) : (
-              <>
-                <span>🌙</span>
-                <span className="hidden sm:inline">Dark Mode</span>
-              </>
-            )}
-          </button>
+          {/* USER DETAILS, THEME TOGGLE AND LOGOUT */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <div className="hidden text-right sm:block">
+              <p className="max-w-40 truncate text-sm font-semibold text-slate-800 dark:text-white">
+                {user?.username || user?.name || "Admin"}
+              </p>
+              <p className="max-w-40 truncate text-xs text-slate-500 dark:text-slate-400">
+                {user?.email || "Administrator"}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setActiveMenu("Profile")}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold uppercase text-indigo-700 ring-2 ring-white dark:bg-indigo-950 dark:text-indigo-300 dark:ring-slate-900"
+              title="Open my profile"
+              aria-label="Open my profile"
+            >
+              {(user?.username || user?.name || user?.email || "A")
+                .charAt(0)
+                .toUpperCase()}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDarkMode((previous) => !previous)}
+              className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 sm:px-4"
+              aria-label="Toggle dark and light mode"
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              <span>{darkMode ? "☀️" : "🌙"}</span>
+              <span className="hidden lg:inline">
+                {darkMode ? "Light Mode" : "Dark Mode"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={logout}
+              className="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-red-50 px-3 text-sm font-semibold text-red-600 transition hover:bg-red-100 dark:bg-red-950/60 dark:text-red-300 dark:hover:bg-red-950 sm:px-4"
+              title="Logout"
+            >
+              <span>↪</span>
+              <span className="hidden sm:inline">Logout</span>
+            </button>
+          </div>
         </header>
 
         {/* PAGE CONTENT */}
@@ -364,7 +459,7 @@ function App() {
               <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                    Welcome back, Admin! 👋
+                    Welcome back, {user?.username || user?.name || "Admin"}! 👋
                   </h1>
 
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -610,6 +705,141 @@ function App() {
               employees={employees}
               loading={loading}
             />
+          )}
+
+          {/* PROFILE PAGE */}
+          {activeMenu === "Profile" && (
+            <section>
+              <div className="mb-6">
+                <p className="mb-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                  Account settings
+                </p>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+                  My Profile
+                </h1>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  View and update your personal account details.
+                </p>
+              </div>
+
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <div className="relative h-32 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500">
+                  <div className="absolute -bottom-12 left-6 sm:left-8">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-3xl border-4 border-white bg-slate-900 text-3xl font-bold text-white shadow-xl dark:border-slate-900">
+                      {(user?.username || user?.name || user?.email || "A")
+                        .charAt(0)
+                        .toUpperCase()}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-7 pt-16 sm:px-8">
+                  <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                        {user?.username || user?.name || "Administrator"}
+                      </h2>
+                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                        {user?.email || "No email address"}
+                      </p>
+                    </div>
+
+                    {!profileEditing && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setError("");
+                          setSuccess("");
+                          setProfileEditing(true);
+                        }}
+                        className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"
+                      >
+                        Edit Profile
+                      </button>
+                    )}
+                  </div>
+
+                  {profileEditing ? (
+                    <form onSubmit={handleProfileSubmit} className="max-w-2xl">
+                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <FormField label="Username">
+                          <input
+                            required
+                            minLength={3}
+                            value={profileForm.username}
+                            onChange={(e) =>
+                              setProfileForm({
+                                ...profileForm,
+                                username: e.target.value,
+                              })
+                            }
+                            className="form-input"
+                          />
+                        </FormField>
+
+                        <FormField label="Email Address">
+                          <input
+                            type="email"
+                            required
+                            value={profileForm.email}
+                            onChange={(e) =>
+                              setProfileForm({
+                                ...profileForm,
+                                email: e.target.value,
+                              })
+                            }
+                            className="form-input"
+                          />
+                        </FormField>
+                      </div>
+
+                      <div className="mt-6 flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 dark:border-slate-700 sm:flex-row">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setProfileEditing(false);
+                            setProfileForm({
+                              username: user?.username || user?.name || "",
+                              email: user?.email || "",
+                            });
+                            setError("");
+                          }}
+                          className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={profileSaving}
+                          className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                        >
+                          {profileSaving ? "Saving..." : "Save Changes"}
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-950/40">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                          Username
+                        </p>
+                        <p className="mt-2 font-semibold text-slate-800 dark:text-slate-100">
+                          {user?.username || user?.name || "Not set"}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-950/40">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                          Email address
+                        </p>
+                        <p className="mt-2 break-all font-semibold text-slate-800 dark:text-slate-100">
+                          {user?.email || "Not set"}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
           )}
 
           <p className="mt-7 text-center text-xs text-slate-400">
@@ -1094,6 +1324,60 @@ function FormField({ label, children }) {
 
       {children}
     </label>
+  );
+}
+
+function App() {
+  const { isAuthenticated } = useAuth();
+
+  return (
+    <Routes>
+      {/* Public authentication pages */}
+      <Route
+        path="/login"
+        element={
+          isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />
+        }
+      />
+
+      {/* Dashboard is available only after login */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* First visit: login page; authenticated visit: dashboard */}
+      <Route
+        path="/"
+        element={
+          <Navigate
+            to={isAuthenticated ? "/dashboard" : "/login"}
+            replace
+          />
+        }
+      />
+
+      {/* Unknown URLs return to the correct entry page */}
+      <Route
+        path="*"
+        element={
+          <Navigate
+            to={isAuthenticated ? "/dashboard" : "/login"}
+            replace
+          />
+        }
+      />
+    </Routes>
   );
 }
 
