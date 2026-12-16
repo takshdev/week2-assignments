@@ -308,7 +308,7 @@ Follow these steps to run the project on your computer.
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Taksh1213/week2-assignments.git
+git clone https://github.com/takshdev/week2-assignments.git
 ```
 
 **2.** Open the `week2-assignments` folder in Visual Studio Code.
@@ -385,8 +385,8 @@ npm run dev
 
 ### GitHub Repository
 
-- **Repository:** https://github.com/Taksh1213/week2-assignments
-- **GitHub Profile:** https://github.com/Taksh1213
+- **Repository:** https://github.com/takshdev/week2-assignments
+- **GitHub Profile:** https://github.com/takshdev
 
 ---
 
@@ -394,7 +394,7 @@ npm run dev
 
 **Taksh Renuka**
 
-- **GitHub:** https://github.com/Taksh1213
+- **GitHub:** https://github.com/takshdev
 - **MERN Stack Portfolio:** https://taksh-dev.vercel.app
 
 ---
