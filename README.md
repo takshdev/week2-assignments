@@ -1,52 +1,91 @@
-# WeIntern – Week 2 Assignments
+﻿# WeIntern ΓÇô Week 2 Assignments
 
 This repository contains my Week 2 web development internship assignment work at **WeIntern Pvt. Ltd.**
 
-The Week 2 assignment focuses on developing a responsive company website using HTML, CSS, JavaScript, and Bootstrap. It demonstrates multi-page website development, reusable components, responsive layouts, navigation, and frontend form validation.
+The Week 2 assignment focuses on developing a responsive company website using HTML, CSS, JavaScript, and Bootstrap. It demonstrates multi-page website development, reusable components, responsive layouts, navigation, and frontend form validation. It also includes a full-stack Employee Management System built with React, Node.js, Express.js, and MongoDB.
 
 ## Repository Structure
 
-text
+```text
 WeIntern-Week-2/
-│
-├── screenshots/
-│   ├── about-desktop.png
-│   ├── about-mobile.png
-│   ├── about-tablet.png
-│   ├── contact-desktop.png
-│   ├── contact-mobile.png
-│   ├── contact-tablet.png
-│   ├── home-desktop.png
-│   ├── home-mobile.png
-│   ├── home-tablet.png
-│   ├── services-desktop.png
-│   ├── services-mobile.png
-│   └── services-tablet.png
-│
-├── Task-1-Company-Website/
-│   ├── index.html
-│   ├── about.html
-│   ├── services.html
-│   ├── contact.html
-│   │
-│   ├── assets/
-│   │   ├── css/
-│   │   │   ├── bootstrap.min.css
-│   │   │   └── style.css
-│   │   │
-│   │   └── js/
-│   │       ├── bootstrap.bundle.min.js
-│   │       ├── components.js
-│   │       └── script.js
-│   │
-│   └── components/
-│       ├── navbar.html
-│       └── footer.html
-│
-└── README.md
+Γöé
+Γö£ΓöÇΓöÇ screenshots/
+Γöé   Γö£ΓöÇΓöÇ about-desktop.png
+Γöé   Γö£ΓöÇΓöÇ about-mobile.png
+Γöé   Γö£ΓöÇΓöÇ about-tablet.png
+Γöé   Γö£ΓöÇΓöÇ contact-desktop.png
+Γöé   Γö£ΓöÇΓöÇ contact-mobile.png
+Γöé   Γö£ΓöÇΓöÇ contact-tablet.png
+Γöé   Γö£ΓöÇΓöÇ home-desktop.png
+Γöé   Γö£ΓöÇΓöÇ home-mobile.png
+Γöé   Γö£ΓöÇΓöÇ home-tablet.png
+Γöé   Γö£ΓöÇΓöÇ services-desktop.png
+Γöé   Γö£ΓöÇΓöÇ services-mobile.png
+Γöé   Γö£ΓöÇΓöÇ services-tablet.png
+Γöé   Γöé
+Γöé   Γö£ΓöÇΓöÇ 01_Dashboard.png
+Γöé   Γö£ΓöÇΓöÇ 02_Employee List.png
+Γöé   Γö£ΓöÇΓöÇ 03_Add Employee Form.png
+Γöé   Γö£ΓöÇΓöÇ 04_Create Employee.png
+Γöé   Γö£ΓöÇΓöÇ 05_Search Employee.png
+Γöé   Γö£ΓöÇΓöÇ 06_Edit Employee.png
+Γöé   Γö£ΓöÇΓöÇ 07_Updated Employee.png
+Γöé   Γö£ΓöÇΓöÇ 08_Delete Confirmation.png
+Γöé   ΓööΓöÇΓöÇ 09_Delete Employee.png
+Γöé
+Γö£ΓöÇΓöÇ Task-1-Company-Website/
+Γöé   Γö£ΓöÇΓöÇ index.html
+Γöé   Γö£ΓöÇΓöÇ about.html
+Γöé   Γö£ΓöÇΓöÇ services.html
+Γöé   Γö£ΓöÇΓöÇ contact.html
+Γöé   Γöé
+Γöé   Γö£ΓöÇΓöÇ assets/
+Γöé   Γöé   Γö£ΓöÇΓöÇ css/
+Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ bootstrap.min.css
+Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ style.css
+Γöé   Γöé   Γöé
+Γöé   Γöé   ΓööΓöÇΓöÇ js/
+Γöé   Γöé       Γö£ΓöÇΓöÇ bootstrap.bundle.min.js
+Γöé   Γöé       Γö£ΓöÇΓöÇ components.js
+Γöé   Γöé       ΓööΓöÇΓöÇ script.js
+Γöé   Γöé
+Γöé   ΓööΓöÇΓöÇ components/
+Γöé       Γö£ΓöÇΓöÇ navbar.html
+Γöé       ΓööΓöÇΓöÇ footer.html
+Γöé
+Γö£ΓöÇΓöÇ Task-2-Employee-Management/
+Γöé   Γö£ΓöÇΓöÇ frontend/
+Γöé   Γöé   Γö£ΓöÇΓöÇ src/
+Γöé   Γöé   Γö£ΓöÇΓöÇ public/
+Γöé   Γöé   ΓööΓöÇΓöÇ package.json
+Γöé   Γöé
+Γöé   ΓööΓöÇΓöÇ backend/
+Γöé       Γö£ΓöÇΓöÇ config/
+Γöé       Γöé   ΓööΓöÇΓöÇ db.js
+Γöé       Γö£ΓöÇΓöÇ controllers/
+Γöé       Γöé   ΓööΓöÇΓöÇ employeeController.js
+Γöé       Γö£ΓöÇΓöÇ models/
+Γöé       Γöé   ΓööΓöÇΓöÇ Employee.js
+Γöé       Γö£ΓöÇΓöÇ routes/
+Γöé       Γöé   ΓööΓöÇΓöÇ employeeRoutes.js
+Γöé       Γö£ΓöÇΓöÇ .env
+Γöé       Γö£ΓöÇΓöÇ .gitignore
+Γöé       Γö£ΓöÇΓöÇ package.json
+Γöé       ΓööΓöÇΓöÇ server.js
+Γöé
+Γö£ΓöÇΓöÇ postman/
+Γöé   ΓööΓöÇΓöÇ collections/
+Γöé       ΓööΓöÇΓöÇ Employify_Employee_Management_API/
+Γöé           Γö£ΓöÇΓöÇ Create Employee.request.yaml
+Γöé           Γö£ΓöÇΓöÇ Get All Employees.request.yaml
+Γöé           Γö£ΓöÇΓöÇ Get Employee By Id.request.yaml
+Γöé           Γö£ΓöÇΓöÇ Update Employee.request.yaml
+Γöé           ΓööΓöÇΓöÇ Delete Employee.request.yaml
+Γöé
+ΓööΓöÇΓöÇ README.md
 ```
 
-## Task 1 – Company Website
+## Task 1 ΓÇô Company Website
 
 **Project Name: TechNova Solutions**
 
@@ -56,10 +95,10 @@ TechNova Solutions is a modern and responsive company website designed to presen
 
 ### Pages
 
-- **Home (`index.html`)** – Introduces the company and highlights its key information.
-- **About (`about.html`)** – Provides information about the company.
-- **Services (`services.html`)** – Displays the services offered by the company.
-- **Contact (`contact.html`)** – Provides contact information and a contact form.
+- **Home (`index.html`)** ΓÇô Introduces the company and highlights its key information.
+- **About (`about.html`)** ΓÇô Provides information about the company.
+- **Services (`services.html`)** ΓÇô Displays the services offered by the company.
+- **Contact (`contact.html`)** ΓÇô Provides contact information and a contact form.
 
 ### Technologies Used
 
@@ -110,6 +149,8 @@ The website follows a clean, modern, and user-friendly design approach.
 ## Screenshots
 
 Screenshots of the TechNova Solutions website are organized into Desktop, Tablet, and Mobile views.
+
+**Local Screenshots Folder:** `E:\WeIntern-Week-2\screenshots`
 
 ### 1. Desktop View
 
@@ -167,14 +208,107 @@ Screenshots of the TechNova Solutions website are organized into Desktop, Tablet
 
 ---
 
+## Task 2 ΓÇô Employee Management System
+
+**Project Name: Employify ΓÇô Employee Management System**
+
+**Status: Developed**
+
+Employify is a full-stack Employee Management System designed to manage employee information efficiently. It allows users to add, view, update, and delete employee records through a responsive interface.
+
+### Technologies Used
+
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript
+- Axios
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Postman
+
+### Features
+
+- Employee dashboard.
+- View all employee records.
+- Add new employees.
+- Update employee details.
+- Delete employee records.
+- View individual employee details.
+- Department management interface.
+- Reports interface.
+- REST API integration between frontend and backend.
+- MongoDB database integration.
+- API testing using Postman.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/employees` | Get all employees |
+| GET | `/api/employees/:id` | Get employee by ID |
+| POST | `/api/employees` | Create a new employee |
+| PUT | `/api/employees/:id` | Update employee details |
+| DELETE | `/api/employees/:id` | Delete an employee |
+
+### Project Folder
+
+`Task-2-Employee-Management/`
+
+### Task 2 Screenshots
+
+The Task 2 screenshots are saved directly in the main `screenshots` folder.
+
+**Local Screenshots Folder:** `E:\\WeIntern-Week-2\\screenshots`
+
+**1. Dashboard**
+
+![Dashboard](screenshots/01_Dashboard.png)
+
+**2. Employee List**
+
+![Employee List](screenshots/02_Employee_List.png)
+
+**3. Add Employee Form**
+
+![Add Employee Form](screenshots/03_Add_Employee_Form.png)
+
+**4. Create Employee**
+
+![Create Employee](screenshots/04_Create_Employee.png)
+
+**5. Search Employee**
+
+![Search Employee](screenshots/05_Search_Employee.png)
+
+**6. Edit Employee**
+
+![Edit Employee](screenshots/06_Edit_Employee.png)
+
+**7. Updated Employee**
+
+![Updated Employee](screenshots/07_Updated_Employee.png)
+
+**8. Delete Confirmation**
+
+![Delete Confirmation](screenshots/08_Delete_Confirmation.png)
+
+**9. Delete Employee**
+
+![Delete Employee](screenshots/09_Delete_Employee.png)
+
 ## How to Run Locally
 
 Follow these steps to run the project on your computer.
 
+### Task 1 ΓÇô Company Website
+
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Taksh1213/week2-assignments.git
+git clone https://github.com/takshdev/week2-assignments.git
 ```
 
 **2.** Open the `week2-assignments` folder in Visual Studio Code.
@@ -189,20 +323,70 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 
 **Important:** Run the project through Live Server because the shared navbar and footer are loaded using JavaScript `fetch()`. Opening HTML files directly through `file://` may prevent these components from loading.
 
+### Task 2 ΓÇô Employee Management System
+
+**1.** Open the `Task-2-Employee-Management` folder in Visual Studio Code.
+
+**2.** Open a terminal in the backend folder and install dependencies.
+
+```bash
+cd backend
+npm install
+```
+
+**3.** Configure your backend `.env` file with your MongoDB connection string and port.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+```
+
+**4.** Start the backend server.
+
+```bash
+npm run dev
+```
+
+**5.** Open another terminal in the frontend folder.
+
+```bash
+cd frontend
+npm install
+```
+
+**6.** Start the frontend application.
+
+```bash
+npm run dev
+```
+
+**7.** Open the local URL displayed in the terminal to access the application.
+
+**Important:** Keep your `.env` file and MongoDB credentials private. Do not upload sensitive credentials to GitHub.
+
 ---
 
 ## Deployment
 
-### Task 1 – TechNova Solutions
+### Task 1 ΓÇô TechNova Solutions
 
 - **Live Website:** https://technova-innovation.netlify.app/
 - **Project Folder:** `Task-1-Company-Website/`
 - **Hosting Platform:** Netlify
 
+### Task 2 ΓÇô Employify Employee Management System
+
+- **Project Name:** Employify Employee Management System
+- **Project Folder:** `Task-2-Employee-Management/`
+- **Frontend:** React + Vite + Tailwind CSS
+- **Backend:** Node.js + Express.js
+- **Database:** MongoDB Atlas
+- **API Testing:** Postman
+
 ### GitHub Repository
 
-- **Repository:** https://github.com/Taksh1213/week2-assignments
-- **GitHub Profile:** https://github.com/Taksh1213
+- **Repository:** https://github.com/takshdev/week2-assignments
+- **GitHub Profile:** https://github.com/takshdev
 
 ---
 
@@ -210,7 +394,7 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 
 **Taksh Renuka**
 
-- **GitHub:** https://github.com/Taksh1213
+- **GitHub:** https://github.com/takshdev
 - **MERN Stack Portfolio:** https://taksh-dev.vercel.app
 
 ---
@@ -219,21 +403,21 @@ git clone https://github.com/Taksh1213/week2-assignments.git
 
 - **Organization:** WeIntern Pvt. Ltd.
 - **Program:** Full Stack Web Developer Internship
-- **Assignment:** Week 2 – Task 1: Company Website
+- **Assignment:** Week 2 ΓÇô Task 1: Company Website and Task 2: Employee Management System
 - **Internship Start Date:** 1 December 2026
 
 ---
 
-This repository documents my practical learning, frontend development skills, and project work during Week 2 of the WeIntern internship.
+This repository documents my practical learning, frontend and backend development skills, and project work during Week 2 of the WeIntern internship.
 
 **Learn. Build. Experience. Grow.**
 
 
 ---
 
-## Task 3 – Authentication System
+## Task 3 ΓÇô Authentication System
 
-**Project Name: Employify – Authentication System**
+**Project Name: Employify ΓÇô Authentication System**
 
 **Status: Implemented**
 
